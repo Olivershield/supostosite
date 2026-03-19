@@ -1,30 +1,61 @@
-<!DOCTYPE html>
-<html>
+<!-- ============================================
+     ARQUIVO: dashboard.html
+     O QUE FAZ: Esta é a página que aparece DEPOIS
+     do login. É a "área logada" do sistema.
+     ============================================ -->
+
+<!doctype html>
+<html lang="pt-BR">
+
 <head>
-    <title>Painel</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard</title>
+
+  <!-- CSS direto no arquivo (inline) para manter simples -->
+  <style>
+    /* Remove margens padrão e centraliza tudo na tela */
+    body {
+      display: flex;              /* Ativa o modo flexbox (ajuda a centralizar) */
+      align-items: center;        /* Centraliza verticalmente */
+      justify-content: center;    /* Centraliza horizontalmente */
+      height: 100vh;              /* Ocupa a tela inteira (vh = viewport height) */
+      margin: 0;                  /* Remove margens do navegador */
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f8fafc;        /* Cor de fundo cinza bem clarinho */
+    }
+
+    /* Caixa branca com sombra (cartão) */
+    .card {
+      background: #fff;           /* Fundo branco */
+      padding: 28px;              /* Espaço interno */
+      border-radius: 10px;        /* Cantos arredondados */
+      box-shadow: 0 8px 24px rgba(18, 38, 63, 0.06); /* Sombra suave */
+      text-align: center;         /* Texto centralizado */
+    }
+
+    /* Estilo do link "Sair" */
+    .card a {
+      color: #2563eb;             /* Cor azul */
+      text-decoration: none;      /* Remove sublinhado */
+      font-weight: 600;           /* Texto semi-negrito */
+    }
+
+    /* Quando passa o mouse no link "Sair" */
+    .card a:hover {
+      text-decoration: underline; /* Adiciona sublinhado */
+    }
+  </style>
 </head>
+
 <body>
+  <!-- Cartão de boas-vindas -->
+  <div class="card">
+    <h2>Bem-vindo!</h2>
+    <p>Login realizado com sucesso.</p>
 
-<h1>Bem-vindo!</h1>
-
-<p id="user"></p>
-
-<button onclick="logout()">Sair</button>
-
-<script>
-const user = localStorage.getItem("loggedUser");
-
-if (!user) {
-    window.location.href = "index.html";
-}
-
-document.getElementById("user").innerText = "Usuário: " + user;
-
-function logout(){
-    localStorage.removeItem("loggedUser");
-    window.location.href = "index.html";
-}
-</script>
-
+    <!-- Link para voltar à tela de login -->
+    <a href="/">Sair</a>
+  </div>
 </body>
 </html>
